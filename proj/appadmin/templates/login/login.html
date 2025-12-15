@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login – Blog Website</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+</head>
+
+<body class="bg-light">
+
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+        <div class="card shadow p-4" style="width: 380px; border-radius: 12px;">
+
+            <!-- Title -->
+            <h3 class="text-center mb-3 fw-bold">Welcome Back</h3>
+            <p class="text-center text-muted mb-4">
+                Sign in to continue to your dashboard
+            </p>
+
+            <!-- Login Form -->
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Email or Username</label>
+                    <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-dark w-100 mt-2">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Links -->
+            <div class="text-center mt-3">
+                <a href="{% url 'forgot_password' %}" class="text-dark fw-semibold">Forgot Password?</a>
+            </div>
+
+            <div class="text-center mt-2">
+                <span class="text-muted">Don’t have an account?</span>
+                <a href="{% url 'register' %}" class="text-dark fw-bold">Register</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{% static 'assets/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

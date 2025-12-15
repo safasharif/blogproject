@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Blog</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+</head>
+
+<body class="is-preload">
+
+<div id="wrapper">
+
+    <!-- Header (reuse same header if needed) -->
+    <header id="header">
+        <div class="inner">
+            <a href="{% url 'index' %}" class="logo">
+                <span class="fa fa-pencil"></span>
+                <span class="title">Blog Website</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <div id="main">
+        <div class="inner">
+
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 col-md-8">
+
+                        <div class="card shadow-sm border-0 p-4">
+                            <h3 class="text-center mb-4">✏️ Edit Blog</h3>
+
+                            <form method="POST" enctype="multipart/form-data">
+                                {% csrf_token %}
+
+                                <!-- Title -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Title</label>
+                                    <input type="text"
+                                           name="title"
+                                           class="form-control"
+                                           value="{{ blog.title }}"
+                                           required>
+                                </div>
+
+                                <!-- Content -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Content</label>
+                                    <textarea name="content"
+                                              rows="5"
+                                              class="form-control"
+                                              required>{{ blog.content }}</textarea>
+                                </div>
+
+                                <!-- Image -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Image</label>
+                                    <input type="file" name="image" class="form-control">
+                                </div>
+
+                                <!-- Current Image -->
+                                {% if blog.image %}
+                                <div class="mb-3 text-center">
+                                    <img src="{{ blog.image.url }}"
+                                         class="img-fluid rounded shadow-sm"
+                                         style="max-height: 180px;">
+                                </div>
+                                {% endif %}
+
+                                <!-- Buttons -->
+                                <div class="d-flex justify-content-between mt-4">
+                                    <a href="{% url 'blogDetails' blog.id %}"
+                                       class="btn btn-outline-secondary">
+                                        Cancel
+                                    </a>
+
+                                    <button type="submit" class="btn btn-dark px-4">
+                                        Update Blog
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="{% static 'assets/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
